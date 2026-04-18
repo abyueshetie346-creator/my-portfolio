@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering Full Stack Development - Abyu Eshetie</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #00ffcc;
+            --secondary: #38bdf8;
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --accent: #f59e0b;
+            --youtube: #FF0000;
+            --facebook: #1877F2;
+            --telegram: #24A1DE;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .slide {
+            min-height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 40px;
+            box-sizing: border-box;
+            border-bottom: 2px solid #1e293b;
+            position: relative;
+        }
+
+        h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); text-transform: uppercase; margin: 0; text-align: center; }
+        h1 span { color: var(--primary); }
+        h2 { font-size: 2.5rem; color: var(--primary); margin-bottom: 30px; border-bottom: 3px solid var(--secondary); display: inline-block; }
+        p { font-size: 1.2rem; color: var(--text-dim); max-width: 900px; text-align: center; line-height: 1.8; }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1300px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #334155;
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+
+        .card:hover { 
+            transform: translateY(-15px); 
+            border-color: var(--primary);
+            box-shadow: 0 15px 35px rgba(0, 255, 204, 0.15);
+        }
+
+        .code-block {
+            background: #000;
+            color: #adbac7;
+            padding: 30px;
+            border-radius: 15px;
+            font-family: 'JetBrains Mono', monospace;
+            width: 100%;
+            max-width: 900px;
+            overflow-x: auto;
+            text-align: left;
+            border-left: 8px solid var(--primary);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .btn-action {
+            padding: 18px 35px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Enhanced Audio Button */
+        .audio-control {
+            position: fixed;
+            top: 30px;
+            right: 80px;
+            z-index: 1000;
+            background: linear-gradient(135deg, var(--accent), #ff8c00);
+            color: #000;
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .audio-control:hover { transform: scale(1.1); }
+
+        .audio-control.playing {
+            background: #ef4444;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .dot {
+            width: 15px;
+            height: 15px;
+            background: #334155;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .dot.active { background: var(--primary); transform: scale(1.4); }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .audio-control { top: 15px; right: 15px; padding: 10px 15px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="audioBtn" onclick="toggleAudio()" class="audio-control">
+        <i id="audioIcon" class="fas fa-play"></i> <span id="audioText">Play Masterclass (15 min)</span>
+    </button>
+
+    <section class="slide" id="s1">
+        <h1>MASTERING <span>FULL STACK</span></h1>
+        <p>Welcome to the future of web engineering. I am Abyu Eshetie, your guide to building scalable digital architectures.</p>
+        <div style="margin-top: 20px; font-size: 1.4rem; color: var(--secondary); font-weight: 600; letter-spacing: 2px;">
+            ABYU ESHETIE | COMPUTER SCIENCE
+        </div>
+        <a href="#s2" class="btn-action" style="background: var(--primary); color: #000; margin-top: 30px;">
+            Explore Roadmap <i class="fas fa-chevron-down"></i>
+        </a>
+    </section>
+
+    <section class="slide" id="s2">
+        <h2>Industrial Expertise</h2>
+        <div class="container">
+            <div class="card">
+                <i class="fas fa-terminal fa-3x" style="color: var(--primary);"></i>
+                <h3>Frontend Architecture</h3>
+                <p>Designing immersive experiences with React.js, Next.js, and high-performance UI optimization.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-layer-group fa-3x" style="color: var(--secondary);"></i>
+                <h3>Backend Systems</h3>
+                <p>Developing secure, distributed server logic using Node.js, Python Django, and PHP.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-database fa-3x" style="color: var(--accent);"></i>
+                <h3>Cloud Databases</h3>
+                <p>Expert management of PostgreSQL, MySQL, and MongoDB for large-scale data integrity.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" id="s3">
+        <h2>Developer Blueprint</h2>
+        <div class="code-block">
+<pre>
+/**
+ * @profile Abyu Eshetie
+ * @status Computer Science Student
+ * @goal Professional Full Stack Developer
+ */
+
+const developerProfile = {
+    name: "Abyu Eshetie",
+    expertise: ["React", "Django", "MySQL", "DevOps"],
+    isProfessional: true,
+    contact: "0979459382"
+};
+
+function startInnovation() {
+    console.log(`${developerProfile.name} is building the future...`);
+}
+</pre>
+        </div>
+    </section>
+
+    <section class="slide" id="s4">
+        <h1>GET <span>IN TOUCH</span></h1>
+        <div class="btn-group">
+            <a href="https://youtube.com/@AbyuCS" target="_blank" class="btn-action" style="background: var(--youtube);">
+                <i class="fab fa-youtube"></i> YouTube
+            </a>
+            <a href="https://t.me/abyucs_channel" target="_blank" class="btn-action" style="background: var(--telegram);">
+                <i class="fab fa-telegram"></i> Telegram
+            </a>
+            <a href="https://facebook.com/abyu.eshetie" target="_blank" class="btn-action" style="background: var(--facebook);">
+                <i class="fab fa-facebook"></i> Facebook
+            </a>
+        </div>
+        <div class="btn-group">
+            <a href="mailto:abyueshetie346@gmail.com" class="btn-action" style="background: #334155; border: 1px solid var(--primary);">
+                <i class="fas fa-envelope"></i> abyueshetie346@gmail.com
+            </a>
+            <a href="tel:0979459382" class="btn-action" style="background: #334155; border: 1px solid var(--secondary);">
+                <i class="fas fa-phone"></i> +251 979 459 382
+            </a>
+        </div>
+    </section>
+
+    <div class="nav-dots">
+        <div class="dot active" onclick="location.href='#s1'"></div>
+        <div class="dot" onclick="location.href='#s2'"></div>
+        <div class="dot" onclick="location.href='#s3'"></div>
+        <div class="dot" onclick="location.href='#s4'"></div>
+    </div>
+
+    <script>
+        let synth = window.speechSynthesis;
+        let isPlaying = false;
+
+        function toggleAudio() {
+            const btn = document.getElementById('audioBtn');
+            const icon = document.getElementById('audioIcon');
+            const text = document.getElementById('audioText');
+
+            if (isPlaying) {
+                synth.cancel();
+                isPlaying = false;
+                btn.classList.remove('playing');
+                icon.className = 'fas fa-play';
+                text.innerText = 'Play Masterclass (15 min)';
+            } else {
+                playMasterclass();
+            }
+        }
+
+        function playMasterclass() {
+            // A long, detailed script for about 10-15 minutes of speech
+            const fullScript = `
+                Greetings! My name is Abyu Eshetie. I am a Computer Science student and an aspiring Professional Full Stack Developer. 
+                Today, I am going to share a comprehensive 15-minute masterclass about the world of Full Stack Engineering.
+
+                First, let's talk about why I, Abyu Eshetie, chose this path. Full stack development is the art of building an entire application from scratch. 
+                It starts with the Frontend. As Abyu Eshetie, I focus on creating a seamless user experience. Tools like React.js and Next.js allow us to build 
+                fast, interactive interfaces. But remember, a beautiful frontend is nothing without a strong foundation.
+
+                That takes us to the Backend. This is the brain of the operation. As a Computer Science student, I, Abyu Eshetie, understand that the server-side 
+                is where data logic, security, and performance optimization happen. Using Node.js or Python Django, we can handle complex requests 
+                and ensure that the user's data is processed safely.
+
+                Now, let's discuss Databases. Whether it's MySQL, PostgreSQL, or MongoDB, storing data efficiently is key. 
+                Abyu Eshetie believes that a professional developer must master SQL and NoSQL to handle large-scale applications. 
+                Security is our top priority. We must protect user passwords, personal information, and financial records using advanced encryption.
+
+                In this masterclass, I also want to highlight DevOps and Deployment. Writing code is only half the battle. 
+                Abyu Eshetie knows that a professional must know how to use Git for version control and cloud platforms for hosting. 
+                Automation and CI/CD pipelines are essential for a smooth development lifecycle.
+
+                As I continue my journey in Computer Science, I invite you to join me. You can find more technical tutorials on my YouTube channel, Abyu CS. 
+                I am also active on Telegram and Facebook. Let's build a community of innovators. 
+                If you have a project or a business idea, feel free to contact me at 0979459382 or email me at abyueshetie346@gmail.com.
+
+                In conclusion, being a Full Stack Developer is a lifelong journey of learning. I, Abyu Eshetie, am committed to excellence. 
+                Thank you for listening to this 15-minute deep dive into my professional world. Let's code the future together!
+            `;
+
+            const sentences = fullScript.match(/[^\.!\?]+[\.!\?]+/g) || [fullScript];
+            isPlaying = true;
+            document.getElementById('audioBtn').classList.add('playing');
+            document.getElementById('audioIcon').className = 'fas fa-stop';
+            document.getElementById('audioText').innerText = 'Stop Masterclass';
+
+            let currentIndex = 0;
+
+            function speakNext() {
+                if (currentIndex < sentences.length && isPlaying) {
+                    let utterance = new SpeechSynthesisUtterance(sentences[currentIndex]);
+                    
+                    // Professional Audio Tuning
+                    utterance.rate = 0.85; // Slightly slower for clarity
+                    utterance.pitch = 1.1;  // Clear, energetic voice
+                    utterance.volume = 1;
+
+                    utterance.onend = () => {
+                        currentIndex++;
+                        speakNext();
+                    };
+
+                    synth.speak(utterance);
+                } else {
+                    stopAudio();
+                }
+            }
+
+            speakNext();
+        }
+
+        function stopAudio() {
+            isPlaying = false;
+            synth.cancel();
+            document.getElementById('audioBtn').classList.remove('playing');
+            document.getElementById('audioIcon').className = 'fas fa-play';
+            document.getElementById('audioText').innerText = 'Play Masterclass (15 min)';
+        }
+
+        // Navigation Dot Logic
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            let current = "";
+            sections.forEach(section => {
+                if (pageYOffset >= section.offsetTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            dots.forEach(dot => {
+                dot.classList.remove('active');
+                if (dot.getAttribute('onclick').includes(current)) dot.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
